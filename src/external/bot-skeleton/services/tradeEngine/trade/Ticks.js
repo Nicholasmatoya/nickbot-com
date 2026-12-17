@@ -1,6 +1,7 @@
 /* eslint-disable no-promise-executor-return */
 import debounce from 'lodash.debounce';
 import { getLocalizedErrorMessage } from '@/constants/backend-error-messages';
+import { analyzeEntry } from '@/utils/digit-entry-analyzer';
 import { analyzeMarket } from '@/utils/market-analyzer';
 import { localize } from '@deriv-com/translations';
 import { getLast } from '../../../utils/binary-utils';
@@ -106,6 +107,14 @@ export default Engine =>
                 default:
                     return signal.ready;
             }
+        }
+
+        async getDigitEntry(field = 'READY', mode = 'OVER', prediction = 2, window_size = 100) {
+            const digits = await this.getLastDigitList();
+            const analysis = analyzeEntry(digits.map(Number), mode, Number(prediction), Number(window_size));
+            if (field === 'SCORE') return analysis.score;
+            if (field === 'STATUS') return analysis.status;
+            return analysis.status === 'ENTER';
         }
 
         getLastDigitsFromList(ticks) {

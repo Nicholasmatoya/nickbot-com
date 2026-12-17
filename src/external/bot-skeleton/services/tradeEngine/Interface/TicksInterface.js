@@ -11,6 +11,7 @@ const getTicksInterface = tradeEngine => {
         getOhlc: (...args) => tradeEngine.getOhlc(...args),
         getLastDigitList: (...args) => tradeEngine.getLastDigitList(...args),
         getMarketSignal: (...args) => tradeEngine.getMarketSignal(...args),
+        getDigitEntry: (...args) => tradeEngine.getDigitEntry(...args),
     };
 };
 

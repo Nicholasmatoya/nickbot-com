@@ -3,7 +3,7 @@ import { api_base } from '@/external/bot-skeleton';
 import { CONNECTION_STATUS } from '@/external/bot-skeleton/services/api/observables/connection-status-stream';
 
 const MAX_DIGITS = 1000;
-const HISTORY_COUNT = 100;
+const HISTORY_COUNT = 1000;
 
 type TDigitStreamState = {
     digits: number[];
