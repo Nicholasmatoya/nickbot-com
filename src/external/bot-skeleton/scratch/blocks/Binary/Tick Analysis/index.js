@@ -8,5 +8,7 @@ import './check_direction';
 import './tick_analysis';
 import './last_digit';
 import './lastDigitList';
+import './market_analyzer_signal';
+import './digit_entry_signal';
 import './stat';
 import './stat_list';
